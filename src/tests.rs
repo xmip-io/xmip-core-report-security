@@ -5,8 +5,8 @@ use xcore::Mechanism;
 use xcore::mechanism::stand_in;
 
 use super::*;
-use report::{Probe, State};
 use report::fixture::Composed;
+use report::{Probe, State};
 
 fn linked() -> Vec<Mechanism> {
     vec![stand_in::mutual_tls(), stand_in::api_key()]

@@ -24,9 +24,9 @@
 use configure::residence::{self, Residence, Unread, Why};
 use xcore::Mechanisms;
 
-use report::{Action, Behind, Finding, Line};
 use report::sentence::opening;
 use report::whole::Whole;
+use report::{Action, Behind, Finding, Line};
 
 /// The Security Report, as it is listed and opened: a row per node, its
 /// detail the classes of the identity contexts its work runs under.
