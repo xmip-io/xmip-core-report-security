@@ -27,9 +27,10 @@ use report::Probe;
 let answer = report_security::REPORT.open(&installation, None, Some(node))?;
 ```
 
-The runtime lists it among Xmip's own and opens it through
-`xmip_operate.h` section 25 on every surface: `xmip report Security`,
-`Get-XmipReport -Name Security` and the GUI's Reports view.
+xmip-core-operate, the library every surface loads, carries it into the
+runtime's list, which opens it through `xmip_operate.h` section 25 on
+every surface: `xmip report Security`, `Get-XmipReport -Name Security`
+and the GUI's Reports view.
 
 ## Verification
 
