@@ -1,49 +1,38 @@
-# Xmip repository template — Rust
+# xmip-core-report-security
 
-This repository is the starter snapshot for a Rust Xmip module repository. It is
-not an Xmip runtime capability.
+The Security Report: every identity context, its class and where it runs,
+and every isolation rule evaluated on it with its result (ADR-0022,
+amendment 2026-12-09; ADR-0072). A technology of
+[xmip-core-report](https://github.com/xmip-io/xmip-core-report), whose
+shared opening it answers through: a `report::whole::Whole`, listed as a
+Quest taking no parameter, opened on a cluster's `cluster.xmip` read whole
+and answering one `report::Sheet` of findings. It is mandatory: in the list
+on every installation, since an auditor needs it before knowing to ask.
 
-For a .NET 11 surface — the PowerShell module, the desktop graphical user
-interface (GUI) in .NET Multi-platform App UI (MAUI) or the Blazor web GUI
-— use
-[xmip-template-dotnet](https://github.com/xmip-io/xmip-template-dotnet)
-instead. Architecture decision record ADR-0014: those surfaces are .NET 11
-over the C application binary interface (ABI); the command line is Rust, on
-the runtime's traits (amendments 2026-10-12 and 2026-11-17).
+A row per node, since a node's Xmip Service runs its one Host Service in
+process: the identity contexts its work runs under, each with its class and
+its work, as `configure::residence` reads them from the bindings, and
+clauses 3 and 4 evaluated on them by `xcore::Residency`. Different contexts
+in one Host Service are a gap, closed by binding the work of all but one to
+another node; clause 4 is said where a `highAssurance` context shares a
+node, and asks nothing while no configuration selects the `regulated`
+profile. Work the nodes place rather than the file binding is a gap too,
+since clause 5 decides co-residency before anything starts. The mechanisms
+a context is read by are the ones the program composing the installation
+links (`report::Installation::mechanisms`).
 
-A repository generated from this template has independent history. Later
-template changes do not rewrite generated repositories, but for one file:
-`.github/workflows/verify.yml`, which `Sync-XmipEstate -Workflow` writes from
-here into every module, and `test/Workflow.Test.ps1` in the estate holds the
-same.
+```rust
+use report::Probe;
 
-## Before implementation
+let answer = report_security::REPORT.open(&installation, None, Some(node))?;
+```
 
-Follow [TEMPLATE_SETUP.md](TEMPLATE_SETUP.md), and item 3 first. The new
-repository must be classified and declared in the authoritative Xmip
-architecture manifest before its responsibility or dependencies are treated as
-accepted architecture.
-
-## Building
-
-A module builds only inside the Xmip estate. Mounted there, it is a member of
-the estate's one Cargo workspace and takes its version, edition, license,
-publish setting and lints from the estate's root `Cargo.toml`, and its
-toolchain from the root's `rust-toolchain.toml` (ADR-0016, amendment
-2026-11-27); it writes its own only where it differs.
-
-## Shared governance
-
-Repository-specific licensing remains explicit in [LICENSE](LICENSE).
-Contribution, security, support, issue and pull-request defaults are inherited
-from [xmip-io/.github](https://github.com/xmip-io/.github) when they are
-not overridden locally.
+The runtime lists it among Xmip's own and opens it through
+`xmip_operate.h` section 25 on every surface: `xmip report Security`,
+`Get-XmipReport -Name Security` and the GUI's Reports view.
 
 ## Verification
 
-The included workflow is manual-only and calls the versioned shared workflow at
-`xmip-io/.github@v1`. It does not run on pushes, pull requests or a
-schedule.
-
-The ordered stages are formatting, semantic analysis, linting, compilation and
-linking, and test execution. Packaging and publishing are not configured.
+`cargo test -p xmip-core-report-security`: placed work a gap its binding
+closes, contexts sharing a Host Service a gap and one alone evidence, and a
+row per node of the test cluster opened.
