@@ -77,7 +77,7 @@ fn contexts_sharing_a_host_service_are_a_gap_and_one_alone_is_evidence() {
 #[test]
 fn opened_it_answers_a_row_per_node_of_the_cluster_s_file() {
     let cluster = test_cluster();
-    let whole = Composed::cluster(&cluster.text);
+    let whole = Composed::cluster(&cluster.text, linked());
     let answer = REPORT.open(&whole, None, None).expect("opens");
     assert_eq!(answer["detail"], "identity classes");
     let rows = answer["rows"].as_array().expect("rows");

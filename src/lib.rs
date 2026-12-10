@@ -28,12 +28,17 @@ use report::sentence::opening;
 use report::whole::Whole;
 use report::{Action, Behind, Finding, Line};
 
-/// The Security Report, as it is listed and opened: a row per node, its
-/// detail the classes of the identity contexts its work runs under.
+/// The Report's name, as it is listed and opened by.
+pub const NAME: &str = "Security";
+
+/// What it covers, in a sentence.
+pub const COVERS: &str = "Every identity context, its class and where it runs, and every \
+                          isolation rule evaluated on it with its result.";
+
+/// The Security Report, as it is opened: a row per node, its detail the
+/// classes of the identity contexts its work runs under.
 pub const REPORT: Whole = Whole {
-    name: "Security",
-    covers: "Every identity context, its class and where it runs, and every isolation rule \
-             evaluated on it with its result.",
+    name: NAME,
     row: "node",
     detail: "identity classes",
     levels: &[

@@ -4,9 +4,9 @@ The Security Report: every identity context, its class and where it runs,
 and every isolation rule evaluated on it with its result (ADR-0022,
 amendment 2026-12-09; ADR-0072). A technology of
 [xmip-core-report](https://github.com/xmip-io/xmip-core-report), whose
-shared opening it answers through: a `report::whole::Whole`, listed as a
-Quest taking no parameter, opened on a cluster's `cluster.xmip` read whole
-and answering one `report::Sheet` of findings. It is mandatory: in the list
+shared opening it answers through: a `report::whole::Whole`, the `Probe`
+of a Quest taking no parameter, opened on a cluster's `cluster.xmip` read
+whole and answering one `report::Sheet` of findings. It is mandatory: in the list
 on every installation, since an auditor needs it before knowing to ask.
 
 A row per node, since a node's Xmip Service runs its one Host Service in
@@ -27,8 +27,9 @@ use report::Probe;
 let answer = report_security::REPORT.open(&installation, None, Some(node))?;
 ```
 
-xmip-core-operate, the library every surface loads, carries it into the
-runtime's list, which opens it through `xmip_operate.h` section 25 on
+xmip-core-operate, the library every surface loads, lists it by `NAME`
+and `COVERS` among Xmip's own and carries it into the runtime's list,
+which opens it through `xmip_operate.h` section 25 on
 every surface: `xmip report Security`, `Get-XmipReport -Name Security`
 and the GUI's Reports view.
 
