@@ -59,15 +59,16 @@ const RECORD: &str = "ADR-0022";
 ///
 /// # Errors
 /// Where the file does not read as a cluster's.
-pub fn rows(cluster: &str, mechanisms: &dyn Mechanisms) -> Result<Vec<Line>, String> {
+pub fn rows(cluster: &str, mechanisms: &dyn Mechanisms) -> Result<Vec<Line<'static>>, String> {
     Ok(residence::of(cluster, mechanisms)?
         .iter()
         .map(row)
         .collect())
 }
 
-/// One node's row.
-fn row(residence: &Residence) -> Line {
+/// One node's row, owning what it says: the residences it reads are read
+/// for it alone.
+fn row(residence: &Residence) -> Line<'static> {
     let contexts = residence.residency.contexts();
     let mut says = Vec::new();
     let mut actions = Vec::new();
@@ -95,10 +96,10 @@ fn row(residence: &Residence) -> Line {
                 "Clause 3 runs different identity contexts in different Host Services, so \
                  these share one where they may not ({pairs} pairs)."
             ));
-            actions.push(Action::Configure {
-                setting: "applications.<list>.node".to_string(),
-                says: "bind the work of every identity context but one to another node".to_string(),
-            });
+            actions.push(Action::configure(
+                "applications.<list>.node",
+                "bind the work of every identity context but one to another node",
+            ));
         }
     }
     let alone = residence.residency.high_assurance_beside_others();
@@ -111,7 +112,7 @@ fn row(residence: &Residence) -> Line {
         ));
     }
     unread(&residence.unread, &mut says, &mut actions);
-    let behind = vec![Behind::Record(RECORD.to_string())];
+    let behind = vec![Behind::Record(RECORD)];
     let finding = if !actions.is_empty() {
         Finding::gap(says.join(" "), behind, actions)
     } else if says.is_empty() {
@@ -134,12 +135,12 @@ fn row(residence: &Residence) -> Line {
     } else {
         classes.join(", ")
     };
-    Line::found(&residence.node, detail, &finding)
+    Line::found(residence.node.clone(), detail, finding)
 }
 
 /// The work whose context the file does not say, a sentence for each
 /// reason, with the action that closes it.
-fn unread(unread: &[Unread], says: &mut Vec<String>, actions: &mut Vec<Action>) {
+fn unread(unread: &[Unread], says: &mut Vec<String>, actions: &mut Vec<Action<'static>>) {
     let mut reasons: Vec<&Why> = Vec::new();
     for one in unread {
         if !reasons.contains(&&one.why) {
@@ -164,11 +165,8 @@ fn unread(unread: &[Unread], says: &mut Vec<String>, actions: &mut Vec<Action>) 
 }
 
 /// What closes `why`.
-fn closing(why: &Why) -> Option<Action> {
-    let configure = |setting: &str, says: String| Action::Configure {
-        setting: setting.to_string(),
-        says,
-    };
+fn closing(why: &Why) -> Option<Action<'static>> {
+    let configure = |setting: &'static str, says: String| Action::configure(setting, says);
     Some(match why {
         Why::Placed => configure(
             "applications",

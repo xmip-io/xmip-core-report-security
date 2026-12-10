@@ -28,6 +28,8 @@ xcore = { workspace = true }
 # is `report::fixture`.
 configure = { workspace = true, features = ["test-support"] }
 xcore = { workspace = true, features = ["test-support"] }
+# The installation every test composes (`report::fixture`).
+report = { workspace = true, features = ["test-support"] }
 
 [lints]
 workspace = true
